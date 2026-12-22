@@ -12,39 +12,38 @@ import {
 } from "@heroui/react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { FcGoogle } from "react-icons/fc";
 
 const SignupPage = () => {
-  // const handelSignupForm = async (e) => {
-  //   e.preventDefault();
+  const handelSignupForm = async (e) => {
+    e.preventDefault();
 
-  //   const formData = new FormData(e.currentTarget);
-  //   const userData = Object.fromEntries(formData.entries());
+    const formData = new FormData(e.currentTarget);
+    const userData = Object.fromEntries(formData.entries());
 
-  //   const { data, error } = await authClient.signUp.email({
-  //     name: userData.name,
-  //     email: userData.email,
-  //     password: userData.password,
-  //     image: userData.image,
-  //   });
+    const { data, error } = await authClient.signUp.email({
+      name: userData.name,
+      email: userData.email,
+      password: userData.password,
+      image: userData.image,
+    });
 
-  //   if (data) {
-  //     toast.success(" Signup Successfull");
-  //     redirect("/");
-  //   }
-  //   if (error) {
-  //     if (
-  //       error.message === "User already exists. Use another email." ||
-  //       error.code === "USER_ALREADY_EXISTS"
-  //     ) {
-  //       toast.error("This email is already registered. Please login!");
-  //     } else {
-  //       toast.error("Something went wrong!");
-  //     }
-  //   }
-  // };
+    if (data) {
+      toast.success(" Signup Successfull");
+      redirect("/");
+    }
+    if (error) {
+      if (
+        error.message === "User already exists. Use another email." ||
+        error.code === "USER_ALREADY_EXISTS"
+      ) {
+        toast.error("This email is already registered. Please login!");
+      } else {
+        toast.error("Something went wrong!");
+      }
+    }
+  };
 
   // const handelGoogleSignIn = async () => {
   //   const data = await authClient.signIn.social({
@@ -52,33 +51,25 @@ const SignupPage = () => {
   //   });
   // };
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm;
-
-  const onSubmit = (data) => {
-    console.log(data);
-  };
-
   return (
     <div className="flex justify-start flex-col items-center py-10 lg:py-16">
       <h2 className="text-3xl font-bold mb-7">Sign up</h2>
       <div className=" bg-[#FFD33E] py-5 px-4 rounded-xl">
         {/* form */}
         <Form
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={handelSignupForm}
           className="flex w-[80vw] md:w-96 flex-col gap-4 "
+          render={(props) => <form {...props} data-custom="foo" />}
         >
           {/* name */}
-          <TextField name="name" type="text">
+          <TextField isRequired name="name" type="text">
             <Label>Name</Label>
-            <Input {...register(Name, { required: "Name is required" })} />
+            <Input placeholder="Enter your name" />
             <FieldError />
           </TextField>
           {/* email */}
           <TextField
+            isRequired
             name="email"
             type="email"
             validate={(value) => {
