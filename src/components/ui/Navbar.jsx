@@ -4,18 +4,18 @@ import { Link, Button, Spinner } from "@heroui/react";
 import NavLinks from "./NavLinks.jsx";
 import Image from "next/image";
 import logo from "@/assets/logo.png";
-//import { authClient } from "@/lib/auth-client";
-//import { DropdownProfile } from "./DropdownProfile";
+import { authClient } from "@/lib/auth-client";
+import { DropdownProfile } from "./DropdownProfile";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  //const { data: session, isPending } = authClient.useSession();
-  //const user = session?.user;
-  const user = {
-    role: "tenant",
-  };
-  const isPending = false;
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
+  // const user = {
+  //   role: "tenant",
+  // };
+  // const isPending = false;
 
   const links = (
     <>
@@ -84,9 +84,11 @@ export default function Navbar() {
               height={300}
               width={300}
               loading="eager"
-              className="w-15 md:w-20 h-auto"
+              className="w-13 md:w-16 h-auto"
             ></Image>
-            <h1 className="font-bold text-3xl text-black/70">StayPlus</h1>
+            <h1 className="font-bold text-xl md:text-2xl text-black/70">
+              StayPlus
+            </h1>
           </div>
         </div>
         <ul className="hidden items-center gap-4 md:flex">{links}</ul>
@@ -95,9 +97,9 @@ export default function Navbar() {
           {/* buttons */}
           {isPending ? (
             <>
-              <Spinner color="success" className="mr-2" />
+              <Spinner className="mr-2" />
             </>
-          ) : (
+          ) : !user ? (
             <div className="space-x-2 ">
               <Link href="/login">
                 <Button
@@ -116,10 +118,9 @@ export default function Navbar() {
                 </Button>
               </Link>
             </div>
-          )}
-          {/*  (
+          ) : (
             <DropdownProfile user={user}></DropdownProfile>
-          ) */}
+          )}
         </div>
       </header>
       {isMenuOpen && (

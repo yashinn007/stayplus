@@ -8,7 +8,9 @@ import {
   Form,
   Input,
   Label,
+  ListBox,
   TextField,
+  Select,
 } from "@heroui/react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -89,9 +91,35 @@ const SignupPage = () => {
             <Input placeholder="https//..." />
             <FieldError />
           </TextField>
+
+          <Select
+            className="w-full"
+            placeholder="Select one "
+            defaultValue="tenant"
+          >
+            <Label>Role</Label>
+            <Select.Trigger>
+              <Select.Value />
+              <Select.Indicator />
+            </Select.Trigger>
+            <Select.Popover>
+              <ListBox>
+                <ListBox.Item id="tenant" textValue="tenant">
+                  Tenant
+                  <ListBox.ItemIndicator />
+                </ListBox.Item>
+                <ListBox.Item id="Owner" textValue="owner">
+                  Property Owner
+                  <ListBox.ItemIndicator />
+                </ListBox.Item>
+              </ListBox>
+            </Select.Popover>
+            <Description>Select your Role (Requred)</Description>
+          </Select>
+
           <TextField
             isRequired
-            minLength={8}
+            minLength={6}
             name="password"
             type="password"
             validate={(value) => {
