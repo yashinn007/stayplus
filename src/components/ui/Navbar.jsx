@@ -23,7 +23,7 @@ export default function Navbar() {
         <NavLinks href={"/"}>Home</NavLinks>
       </li>
       <li>
-        <NavLinks href={"/all-aroperties"}>All Properties</NavLinks>
+        <NavLinks href={"/all-roperties"}>All Properties</NavLinks>
       </li>
       {user?.role === "tenant" && (
         <li>
@@ -99,7 +99,7 @@ export default function Navbar() {
             </>
           ) : (
             <div className="space-x-2 ">
-              <Link href="auth/login">
+              <Link href="/login">
                 <Button
                   size="sm"
                   className="bg-[#FFD33E] rounded-md hover:shadow"
@@ -107,7 +107,7 @@ export default function Navbar() {
                   Login
                 </Button>
               </Link>
-              <Link href="auth/signup">
+              <Link href="/signup">
                 <Button
                   size="sm"
                   className="bg-[#1B9BFB] rounded-md hover:shadow"
