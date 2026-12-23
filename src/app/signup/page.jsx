@@ -77,11 +77,11 @@ const SignupPage = () => {
     }
   };
 
-  // const handelGoogleSignIn = async () => {
-  //   const data = await authClient.signIn.social({
-  //     provider: "google",
-  //   });
-  // };
+  const handelGoogleSignIn = async () => {
+    const data = await authClient.signIn.social({
+      provider: "google",
+    });
+  };
 
   return (
     <div className="flex justify-start flex-col items-center py-10 lg:py-16">
@@ -210,7 +210,7 @@ const SignupPage = () => {
         </Form>
         <p className="text-center text-gray-500 my-4">or</p>
         <Button
-          //onClick={handelGoogleSignIn}
+          onClick={handelGoogleSignIn}
           className="w-full border border-[#1B9BFB] bg-white text-black"
         >
           <FcGoogle /> Continue with Google
