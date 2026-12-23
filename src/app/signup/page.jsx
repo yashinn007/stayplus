@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadImage } from "@/components/utils/UploadImage";
 import { authClient } from "@/lib/auth-client";
 import {
   Button,
@@ -11,24 +12,53 @@ import {
   ListBox,
   TextField,
   Select,
+  Spinner,
 } from "@heroui/react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { useState } from "react";
 import toast from "react-hot-toast";
+import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { FcGoogle } from "react-icons/fc";
 
 const SignupPage = () => {
+  const [showPassword, setShowPassword] = useState(false);
+  const [imageUrl, setImageUrl] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    try {
+      setLoading(true);
+
+      const uploadedUrl = await uploadImage(file);
+
+      setImageUrl(uploadedUrl);
+
+      //console.log("Uploaded Image URL:", uploadedUrl);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handelSignupForm = async (e) => {
     e.preventDefault();
 
     const formData = new FormData(e.currentTarget);
     const userData = Object.fromEntries(formData.entries());
+    console.log(userData);
 
     const { data, error } = await authClient.signUp.email({
       name: userData.name,
       email: userData.email,
       password: userData.password,
-      image: userData.image,
+      image: imageUrl,
+      role: userData.role,
     });
 
     if (data) {
@@ -86,13 +116,29 @@ const SignupPage = () => {
             <FieldError />
           </TextField>
           {/* photo */}
-          <TextField name="image" type="url">
-            <Label>Photo URL</Label>
-            <Input placeholder="https//..." />
+          <div className="flex flex-col gap-1">
+            <Label>Image</Label>
+            <div className="relative">
+              <Input
+                className="w-full"
+                id="image"
+                name="image"
+                type="file"
+                accept="image/*"
+                onChange={handleImageUpload}
+              />
+              {loading && (
+                <Spinner
+                  size="sm"
+                  className="absolute right-3 top-1/2 -translate-y-1/2"
+                />
+              )}
+            </div>
             <FieldError />
-          </TextField>
+          </div>
 
           <Select
+            name="role"
             className="w-full"
             placeholder="Select one "
             defaultValue="tenant"
@@ -136,7 +182,21 @@ const SignupPage = () => {
             }}
           >
             <Label>Password</Label>
-            <Input placeholder="Enter your password" />
+            <div className="relative">
+              <Input
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter your password"
+                className="pr-10 w-full"
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+              >
+                {showPassword ? <FaEye /> : <FaEyeSlash />}
+              </button>
+            </div>
             <Description>
               Must be at least 6 characters with 1 uppercase and 1 number
             </Description>

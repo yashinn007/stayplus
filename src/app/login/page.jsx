@@ -12,10 +12,14 @@ import {
 } from "@heroui/react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import toast from "react-hot-toast";
+import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { FcGoogle } from "react-icons/fc";
 
 const LoginPage = () => {
+  const [showPassword, setShowPassword] = useState(false);
+
   const searchParams = useSearchParams();
 
   const callbackUrl = searchParams.get("callbackUrl") || "/";
@@ -107,7 +111,21 @@ const LoginPage = () => {
             }}
           >
             <Label>Password</Label>
-            <Input placeholder="Enter your password" />
+            <div className="relative">
+              <Input
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter your password"
+                className="pr-10 w-full"
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+              >
+                {showPassword ? <FaEye /> : <FaEyeSlash />}
+              </button>
+            </div>
             <Description></Description>
             <FieldError />
           </TextField>

@@ -1,6 +1,7 @@
 import { authClient } from "@/lib/auth-client";
 import { ArrowRightFromSquare } from "@gravity-ui/icons";
 import { Avatar, Dropdown, Label } from "@heroui/react";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import toast from "react-hot-toast";
 
@@ -20,17 +21,47 @@ export function DropdownProfile({ user }) {
   return (
     <Dropdown>
       <Dropdown.Trigger className="rounded-full">
-        <Avatar>
-          <Avatar.Image alt={user?.name} src={user?.image} />
+        {/* <Avatar className=" " quality={60}>
+          <Avatar.Image
+            alt={user?.name}
+            src={user?.image}
+            className="size-full object-cover"
+          />
           <Avatar.Fallback delayMs={600}>{user?.name[0]}</Avatar.Fallback>
+        </Avatar> */}
+        <Avatar className="size-10">
+          {user?.image ? (
+            <Image
+              src={user?.image}
+              alt={user?.name}
+              width={100}
+              height={100}
+              quality={160}
+              className="rounded-full object-cover"
+              loading="eager"
+            />
+          ) : (
+            <Avatar.Fallback>{user?.name?.[0]}</Avatar.Fallback>
+          )}
         </Avatar>
       </Dropdown.Trigger>
       <Dropdown.Popover>
         <div className="px-3 pt-3 pb-1">
           <div className="flex items-center gap-2">
             <Avatar size="sm">
-              <Avatar.Image alt={user?.name} src={user?.image} />
-              <Avatar.Fallback delayMs={600}>{user?.name[0]}</Avatar.Fallback>
+              {user?.image ? (
+                <Image
+                  src={user?.image}
+                  alt={user?.name}
+                  width={100}
+                  height={100}
+                  quality={160}
+                  className="rounded-full object-cover"
+                  loading="eager"
+                />
+              ) : (
+                <Avatar.Fallback>{user?.name?.[0]}</Avatar.Fallback>
+              )}
             </Avatar>
             <div className="flex flex-col gap-0">
               <p className="text-sm leading-5 font-medium">{user?.name}</p>
