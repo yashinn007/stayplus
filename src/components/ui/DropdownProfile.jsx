@@ -36,7 +36,6 @@ export function DropdownProfile({ user }) {
               alt={user?.name}
               width={100}
               height={100}
-              quality={160}
               className="rounded-full object-cover"
               loading="eager"
             />
@@ -55,7 +54,6 @@ export function DropdownProfile({ user }) {
                   alt={user?.name}
                   width={100}
                   height={100}
-                  quality={160}
                   className="rounded-full object-cover"
                   loading="eager"
                 />

@@ -12,10 +12,6 @@ export default function Navbar() {
 
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
-  // const user = {
-  //   role: "tenant",
-  // };
-  // const isPending = false;
 
   const links = (
     <>
