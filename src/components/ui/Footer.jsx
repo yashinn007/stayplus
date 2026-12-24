@@ -25,7 +25,7 @@ const UserDashboardLink = async () => {
 
 const Footer = async () => {
   return (
-    <footer className="px-4 lg:px-0 bg-[#FFD33E]/80 grid grid-cols-2 md:grid-cols-4 py-12">
+    <footer className=" bg-[#FFD33E]/80 px-4 lg:px-0  grid grid-cols-2 md:grid-cols-4 py-12">
       <div className="col-span-2 mb-5 md:mb-0 md:pl-5 lg:pl-25">
         <div className="flex items-center">
           <Image

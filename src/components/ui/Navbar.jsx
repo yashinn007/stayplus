@@ -23,7 +23,7 @@ export default function Navbar() {
       </li>
       {user?.role === "tenant" && (
         <li>
-          <NavLinks href={"/dashboard/tenant"}>Dashboard</NavLinks>
+          <NavLinks href={"/dashboard/tenant/my-bookings"}>Dashboard</NavLinks>
         </li>
       )}
       {user?.role === "owner" && (
@@ -33,7 +33,7 @@ export default function Navbar() {
       )}
       {user?.role === "admin" && (
         <li>
-          <NavLinks href={"/dashboard/admin"}>Dashboard</NavLinks>
+          <NavLinks href={"/dashboard/admin/all-users"}>Dashboard</NavLinks>
         </li>
       )}
     </>
