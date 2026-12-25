@@ -13,7 +13,7 @@ const MenuLinksContent = ({ user }) => {
   const pathname = usePathname();
 
   const ownerNavLink = [
-    { icon: FiGrid, href: "/dashboard/owner", label: "Dashboard" },
+    { icon: FiGrid, href: "/dashboard/owner", label: "Overview" },
     {
       icon: LuSquarePlus,
       href: "/dashboard/owner/add-property",

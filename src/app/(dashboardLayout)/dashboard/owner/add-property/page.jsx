@@ -1,5 +1,7 @@
 "use client";
 
+import { addProperty } from "@/lib/api/properties/action";
+import { authClient } from "@/lib/auth-client";
 import {
   Button,
   Checkbox,
@@ -11,20 +13,34 @@ import {
   TextArea,
   TextField,
 } from "@heroui/react";
+import toast from "react-hot-toast";
+import { useRef } from "react";
 
 const AddPropertyPage = () => {
-  const handleAddPropertyForm = (e) => {
+  const { data: session } = authClient.useSession();
+  const owner = session?.user;
+  const formRef = useRef(null);
+
+  const handleAddPropertyForm = async (e) => {
     e.preventDefault();
 
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
 
-    // Collect all selected amenities
     data.amenities = formData.getAll("amenities");
+    data.status = "pending";
+    data.ownerId = owner?.id;
+    data.ownerName = owner?.name;
+    data.ownerEmail = owner?.email;
 
-    console.log("Property Data:", data);
+    const resData = await addProperty(data);
 
-    // TODO: Send data to your backend API
+    if (resData.insertedId) {
+      toast.success("Property added successfully.");
+      formRef.current?.reset();
+    } else {
+      toast.error("Something wrong.");
+    }
   };
 
   return (
@@ -44,6 +60,7 @@ const AddPropertyPage = () => {
         {/* Form Card */}
         <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-8">
           <Form
+            ref={formRef}
             onSubmit={handleAddPropertyForm}
             className="flex flex-col gap-6"
           >
@@ -145,9 +162,9 @@ const AddPropertyPage = () => {
                   </Select.Popover>
                 </Select>
 
-                {/* Monthly Rent */}
-                <TextField name="monthlyRent" isRequired className="w-full">
-                  <Label>Monthly Rent (BDT)</Label>
+                {/* Rent */}
+                <TextField name="rent" isRequired className="w-full">
+                  <Label>Rent</Label>
                   <Input
                     type="number"
                     min="0"
@@ -198,9 +215,9 @@ const AddPropertyPage = () => {
                   />
                 </TextField>
 
-                {/* Image URL */}
-                <TextField name="imageUrl" className="w-full">
-                  <Label>Image URL</Label>
+                {/* Image */}
+                <TextField name="image" className="w-full">
+                  <Label>Image</Label>
                   <Input
                     type="url"
                     placeholder="Paste image URL"

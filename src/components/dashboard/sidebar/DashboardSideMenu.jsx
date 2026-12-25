@@ -12,7 +12,7 @@ export function DashboardSideMenu() {
         <MenuItems></MenuItems>
       </aside>
       <Drawer>
-        <div className="lg:hidden flex justify-between items-center p-3">
+        <div className="lg:hidden flex justify-between items-center p-2 sm:p-3">
           <Button
             variant="secondary"
             className="rounded-xl border border-[#FFD33E]"
