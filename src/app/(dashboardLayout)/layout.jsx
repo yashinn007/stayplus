@@ -6,7 +6,7 @@ const DashboardLayout = ({ children }) => {
       {/* <aside className="w-64 border bg-black/50 text-white"> */}
       <DashboardSideMenu></DashboardSideMenu>
       {/* </aside> */}
-      <div className="flex-1 p-5">{children}</div>
+      <div className="flex-1">{children}</div>
     </div>
   );
 };
