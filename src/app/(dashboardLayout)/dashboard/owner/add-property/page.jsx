@@ -44,11 +44,11 @@ const AddPropertyPage = () => {
   };
 
   return (
-    <div className=" bg-[#F5F8FC] px-4 py-8 sm:px-6 lg:px-8">
+    <div className=" bg-[#e2f0fa] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         {/* Page Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+          <h1 className="text-2xl font-bold text-gray-900 ">
             Add New Property
           </h1>
 
