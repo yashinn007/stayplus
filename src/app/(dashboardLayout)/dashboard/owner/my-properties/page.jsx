@@ -5,6 +5,7 @@ import { Spinner, Table } from "@heroui/react";
 import { FiEdit2, FiEye } from "react-icons/fi";
 import { Suspense } from "react";
 import { UpdateModal } from "@/components/dashboard/properties/UpdateModal";
+import { DeletePropertyAlert } from "@/components/dashboard/properties/DeletePropertyAlert";
 
 // Status styles
 const getStatusStyles = (status) => {
@@ -173,13 +174,9 @@ const MyPropertiesContent = async () => {
                             <UpdateModal property={property}></UpdateModal>
 
                             {/* delete button Button */}
-                            <button
-                              type="button"
-                              aria-label="View property"
-                              className="flex size-8 items-center justify-center rounded-lg bg-[#FFF8DB] text-[#C18B00] transition-colors hover:bg-[#FFD33E] hover:text-[#1F2937]"
-                            >
-                              <FiEye size={15} />
-                            </button>
+                            <DeletePropertyAlert
+                              id={property?._id}
+                            ></DeletePropertyAlert>
                           </div>
                         </Table.Cell>
                       </Table.Row>

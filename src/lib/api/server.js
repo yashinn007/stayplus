@@ -19,7 +19,10 @@ export const serverMutation = async (path, data, method = "POST") => {
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(data),
+    // for reuseble like DELETE
+    ...(data !== null && {
+      body: JSON.stringify(data),
+    }),
   });
 
   //   const result = await res.json();

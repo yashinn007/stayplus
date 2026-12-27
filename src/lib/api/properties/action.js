@@ -11,3 +11,8 @@ export const updateProperty = async (id, data) => {
   const resData = await serverMutation(`/api/property/${id}`, data, "PATCH");
   return resData;
 };
+
+export const deleteProperty = async (id) => {
+  const resData = await serverMutation(`/api/property/${id}`, null, "DELETE");
+  return resData;
+};
