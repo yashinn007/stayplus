@@ -5,21 +5,48 @@ import { authClient } from "@/lib/auth-client";
 import {
   Button,
   Checkbox,
+  FieldError,
   Form,
   Input,
   Label,
   ListBox,
   Select,
+  Spinner,
   TextArea,
   TextField,
 } from "@heroui/react";
 import toast from "react-hot-toast";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { uploadImage } from "@/components/utils/UploadImage";
 
 const AddPropertyPage = () => {
   const { data: session } = authClient.useSession();
   const owner = session?.user;
   const formRef = useRef(null);
+
+  //upload image function
+  const [imageUrl, setImageUrl] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    try {
+      setLoading(true);
+
+      const uploadedUrl = await uploadImage(file);
+
+      setImageUrl(uploadedUrl);
+
+      //console.log("Uploaded Image URL:", uploadedUrl);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleAddPropertyForm = async (e) => {
     e.preventDefault();
@@ -29,6 +56,7 @@ const AddPropertyPage = () => {
 
     data.amenities = formData.getAll("amenities");
     data.status = "pending";
+    data.image = imageUrl;
     data.ownerId = owner?.id;
     data.ownerName = owner?.name;
     data.ownerEmail = owner?.email;
@@ -216,14 +244,34 @@ const AddPropertyPage = () => {
                 </TextField>
 
                 {/* Image */}
-                <TextField name="image" className="w-full">
+                {/* <TextField name="image" className="w-full">
                   <Label>Image</Label>
                   <Input
                     type="url"
                     placeholder="Paste image URL"
                     className="h-11"
                   />
-                </TextField>
+                </TextField> */}
+                <div className="flex flex-col gap-1">
+                  <Label>Image</Label>
+                  <div className="relative">
+                    <Input
+                      className="w-full"
+                      id="image"
+                      name="image"
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                    />
+                    {loading && (
+                      <Spinner
+                        size="sm"
+                        className="absolute right-3 top-1/2 -translate-y-1/2"
+                      />
+                    )}
+                  </div>
+                  <FieldError />
+                </div>
               </div>
             </div>
 

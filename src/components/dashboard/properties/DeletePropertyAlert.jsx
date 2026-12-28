@@ -22,7 +22,7 @@ export function DeletePropertyAlert({ id }) {
     <AlertDialog>
       <Button
         type="button"
-        aria-label="View property"
+        aria-label="Delete property"
         className="flex size-8 items-center justify-center rounded-lg bg-[#fac9c6]  text-[#c10d00] transition-colors hover:bg-[#fa5246]  hover:text-[#1F2937]"
       >
         <LuDelete size={15} />

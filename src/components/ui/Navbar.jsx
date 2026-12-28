@@ -19,7 +19,7 @@ export default function Navbar() {
         <NavLinks href={"/"}>Home</NavLinks>
       </li>
       <li>
-        <NavLinks href={"/all-roperties"}>All Properties</NavLinks>
+        <NavLinks href={"/all-properties"}>All Properties</NavLinks>
       </li>
       {user?.role === "tenant" && (
         <li>

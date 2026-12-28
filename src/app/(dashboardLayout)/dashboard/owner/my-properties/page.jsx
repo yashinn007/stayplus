@@ -2,7 +2,7 @@
 import { getOwnerProperties } from "@/lib/api/properties/data";
 import { getUser } from "@/lib/api/session";
 import { Spinner, Table } from "@heroui/react";
-import { FiEdit2, FiEye } from "react-icons/fi";
+import { FiEye } from "react-icons/fi";
 import { Suspense } from "react";
 import { UpdateModal } from "@/components/dashboard/properties/UpdateModal";
 import { DeletePropertyAlert } from "@/components/dashboard/properties/DeletePropertyAlert";
@@ -49,11 +49,6 @@ const MyPropertiesContent = async () => {
   const user = await getUser();
 
   const properties = await getOwnerProperties(user?.id);
-
-  // Handle both array and object API responses
-  // const properties = Array.isArray(result)
-  //   ? result
-  //   : (result?.data ?? result?.properties ?? []);
 
   return (
     <section className="min-h-screen bg-[#e2f0fa] p-4 md:p-6 lg:p-8">

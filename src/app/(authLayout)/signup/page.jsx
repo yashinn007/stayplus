@@ -51,7 +51,6 @@ const SignupPage = () => {
 
     const formData = new FormData(e.currentTarget);
     const userData = Object.fromEntries(formData.entries());
-    console.log(userData);
 
     const { data, error } = await authClient.signUp.email({
       name: userData.name,
@@ -154,7 +153,7 @@ const SignupPage = () => {
                   Tenant
                   <ListBox.ItemIndicator />
                 </ListBox.Item>
-                <ListBox.Item id="Owner" textValue="owner">
+                <ListBox.Item id="owner" textValue="owner">
                   Property Owner
                   <ListBox.ItemIndicator />
                 </ListBox.Item>

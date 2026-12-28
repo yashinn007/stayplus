@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadImage } from "@/components/utils/UploadImage";
 import { updateProperty } from "@/lib/api/properties/action";
 import {
   Button,
@@ -14,8 +15,11 @@ import {
   TextField,
   useOverlayState,
   Select,
+  FieldError,
+  Spinner,
 } from "@heroui/react";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import toast from "react-hot-toast";
 
 import { FiEdit2 } from "react-icons/fi";
@@ -24,12 +28,35 @@ export function UpdateModal({ property }) {
   const state = useOverlayState();
   const router = useRouter();
 
+  // upload image function
+  const [imageUrl, setImageUrl] = useState(property?.image);
+  const [loading, setLoading] = useState(false);
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    try {
+      setLoading(true);
+
+      const uploadedUrl = await uploadImage(file);
+
+      setImageUrl(uploadedUrl);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleUpdatePropertyForm = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
 
     data.amenities = formData.getAll("amenities");
+    data.image = imageUrl;
 
     const resData = await updateProperty(property?._id, data);
 
@@ -249,18 +276,26 @@ export function UpdateModal({ property }) {
                       </TextField>
 
                       {/* Image */}
-                      <TextField
-                        name="image"
-                        className="w-full"
-                        defaultValue={property?.image}
-                      >
-                        <Label>Image</Label>
-                        <Input
-                          type="url"
-                          placeholder="Paste image URL"
-                          className="h-11"
-                        />
-                      </TextField>
+                      <div className="flex flex-col gap-1">
+                        <Label>Change Image</Label>
+                        <div className="relative">
+                          <Input
+                            className="w-full"
+                            id="image"
+                            name="image"
+                            type="file"
+                            accept="image/*"
+                            onChange={handleImageUpload}
+                          />
+                          {loading && (
+                            <Spinner
+                              size="sm"
+                              className="absolute right-3 top-1/2 -translate-y-1/2"
+                            />
+                          )}
+                        </div>
+                        <FieldError />
+                      </div>
                     </div>
                   </div>
 
