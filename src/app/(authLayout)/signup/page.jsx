@@ -15,7 +15,7 @@ import {
   Spinner,
 } from "@heroui/react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { redirect, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
@@ -25,6 +25,10 @@ const SignupPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [imageUrl, setImageUrl] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // callbackUrl
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl") || "/";
 
   const handleImageUpload = async (e) => {
     const file = e.target.files[0];
@@ -62,7 +66,15 @@ const SignupPage = () => {
 
     if (data) {
       toast.success(" Signup Successfull");
-      redirect("/");
+
+      const targetUrl = new URL(callbackUrl, window.location.origin);
+
+      const safeCallbackUrl =
+        targetUrl.origin === window.location.origin
+          ? targetUrl.pathname + targetUrl.search + targetUrl.hash
+          : "/";
+
+      window.location.replace(safeCallbackUrl);
     }
     if (error) {
       if (
@@ -216,8 +228,8 @@ const SignupPage = () => {
         </Button>
         <p className="text-gray-500 text-xs text-center mt-3">
           Already have an account?{" "}
-          <Link href={"/login"}>
-            <span className="text-blue-500 ">Login</span>
+          <Link href={`/login?callbackUrl=${callbackUrl}`}>
+            <span className="text-blue-500 font-bold ">Login</span>
           </Link>
         </p>
       </div>

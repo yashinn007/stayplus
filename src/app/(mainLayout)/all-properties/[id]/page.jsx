@@ -1,4 +1,6 @@
+import { BookNowModal } from "@/components/property-bookings/BookNowModal";
 import { getSingleProperty } from "@/lib/api/properties/data";
+import { getUser } from "@/lib/api/session";
 import { Spinner } from "@heroui/react";
 import Image from "next/image";
 import { Suspense } from "react";
@@ -24,6 +26,7 @@ import { MdFiberDvr } from "react-icons/md";
 const PropertyDetailsContent = async ({ params }) => {
   const { id } = await params;
   const propertyData = await getSingleProperty(id);
+  const user = await getUser();
 
   if (!propertyData) {
     return (
@@ -124,6 +127,7 @@ const PropertyDetailsContent = async ({ params }) => {
                   src={image}
                   alt={title}
                   fill
+                  loading="eager"
                   sizes="(max-width: 1024px) 100vw, 66vw"
                   className="object-cover"
                 />
@@ -340,13 +344,11 @@ const PropertyDetailsContent = async ({ params }) => {
                   </p>
                 </div>
 
-                <a
-                  href={`mailto:${ownerEmail}`}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1B9BFB] px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-blue-100 transition hover:bg-[#1681d3]"
-                >
-                  Book Now
-                  <FiArrowUpRight />
-                </a>
+                <BookNowModal
+                  id={id}
+                  user={user}
+                  propertyData={propertyData}
+                ></BookNowModal>
 
                 <div className="flex items-center justify-center gap-2 text-xs text-gray-500">
                   <FiShield className="text-green-500" />

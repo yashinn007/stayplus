@@ -78,7 +78,7 @@ export function UpdateModal({ property }) {
       </Button>
       <Modal.Backdrop>
         <Modal.Container placement="auto">
-          <Modal.Dialog className="sm:max-w-5xl">
+          <Modal.Dialog className="md:max-w-5xl">
             <Modal.CloseTrigger />
             <Modal.Header>
               <Modal.Heading>Update Property Information</Modal.Heading>

@@ -19,7 +19,6 @@ import { FcGoogle } from "react-icons/fc";
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
-
   const searchParams = useSearchParams();
 
   const callbackUrl = searchParams.get("callbackUrl") || "/";
@@ -120,6 +119,7 @@ const LoginPage = () => {
 
               <button
                 type="button"
+                aria-label="show password"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
               >
@@ -144,8 +144,8 @@ const LoginPage = () => {
         </Button>
         <p className="text-gray-500 text-xs text-center mt-3">
           Do not have an account?{" "}
-          <Link href={"/signup"}>
-            <span className="text-blue-500 ">Signup</span>
+          <Link href={`/signup?callbackUrl=${callbackUrl}`}>
+            <span className="text-blue-500 font-bold">Signup</span>
           </Link>
         </p>
       </div>
