@@ -86,7 +86,7 @@ const MyPropertiesContent = async () => {
             <Table.ScrollContainer>
               <Table.Content
                 aria-label="My properties table"
-                className="min-w-[750px]"
+                className="min-w-187.5"
               >
                 <Table.Header className="bg-[#F8FAFC]">
                   <Table.Column

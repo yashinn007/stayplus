@@ -18,7 +18,8 @@ import toast from "react-hot-toast";
 import { FiArrowUpRight } from "react-icons/fi";
 
 export function BookNowModal({ id, user, propertyData }) {
-  const { _id, title, location, rent, ownerName, ownerEmail } = propertyData;
+  const { _id, title, location, rent, ownerName, ownerEmail, rentType } =
+    propertyData;
   const state = useOverlayState();
 
   if (!user) {
@@ -60,21 +61,37 @@ export function BookNowModal({ id, user, propertyData }) {
     const data = Object.fromEntries(formData.entries());
     data.ownerName = ownerName;
     data.ownerEmail = ownerEmail;
-    data.amount = rent;
+    data.price = rent;
+    data.rentType = rentType;
     data.propertyTitle = title;
     data.propertyLocation = location;
     data.propertyId = _id;
 
-    //after successfully peyment booking status & payment status will be created in backend API.
+    //connect with stripe
+    try {
+      const res = await fetch("/api/checkout_sessions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
 
-    const res = await submitBooking(data);
-    if (res.insertedId) {
-      toast.success("Booking Successfull.");
-    } else {
-      toast.error("Something went wrong!");
+      const result = await res.json();
+
+      if (!res.ok) {
+        throw new Error(result.error || "Something went wrong");
+      }
+
+      if (result?.url) {
+        window.location.href = result.url;
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error(error.message);
     }
 
-    state.close();
+    //state.close();
   };
 
   return (
