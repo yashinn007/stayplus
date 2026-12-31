@@ -15,6 +15,7 @@ export const getSingleProperty = async (id) => {
   return result;
 };
 
+// check dose favorite data already exists in the database.
 export const getAlreadyExistsResult = async (propertyId, tenantId) => {
   try {
     const result = await serverFetch(
@@ -25,4 +26,9 @@ export const getAlreadyExistsResult = async (propertyId, tenantId) => {
     console.error("getAlreadyExistsResult error:", error);
     return false;
   }
+};
+
+export const getFavoriteProperties = async (tenantId) => {
+  const result = await serverFetch(`/api/tenant/favorites/${tenantId}`);
+  return result;
 };
