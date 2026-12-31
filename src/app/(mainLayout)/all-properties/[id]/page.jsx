@@ -1,5 +1,6 @@
 import AddFavoriteButton from "@/components/property-details/AddFavoriteButton";
 import { BookNowModal } from "@/components/property-details/BookNowModal";
+import ReviewSection from "@/components/property-details/reviews/ReviewSection";
 import { getSingleProperty } from "@/lib/api/properties/data";
 import { getUser } from "@/lib/api/session";
 import { Spinner } from "@heroui/react";
@@ -271,6 +272,9 @@ const PropertyDetailsContent = async ({ params }) => {
                 </a>
               </div>
             </section>
+            {/* review & comment */}
+            {/* Review & Comment */}
+            <ReviewSection propertyId={id} user={user} />
           </div>
 
           {/* Right Sidebar - Booking Card */}

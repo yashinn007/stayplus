@@ -127,7 +127,7 @@ const MyBookingsContent = async () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="5" className="h-64 text-center">
+                  <td colSpan="5" className="h-64 text-center ">
                     <div className="flex flex-col items-center justify-center">
                       <div className="mb-3 rounded-full bg-blue-50 p-5">
                         <FiEye className="text-2xl text-[#1B9BFB]" />
