@@ -14,3 +14,15 @@ export const getSingleProperty = async (id) => {
   const result = await serverFetch(`/api/single-property-details/${id}`);
   return result;
 };
+
+export const getAlreadyExistsResult = async (propertyId, tenantId) => {
+  try {
+    const result = await serverFetch(
+      `/api/tenant/favorites/check/${propertyId}/${tenantId}`,
+    );
+    return Boolean(result?.exists);
+  } catch (error) {
+    console.error("getAlreadyExistsResult error:", error);
+    return false;
+  }
+};

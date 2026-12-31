@@ -1,4 +1,5 @@
-import { BookNowModal } from "@/components/property-bookings/BookNowModal";
+import AddFavoriteButton from "@/components/property-details/AddFavoriteButton";
+import { BookNowModal } from "@/components/property-details/BookNowModal";
 import { getSingleProperty } from "@/lib/api/properties/data";
 import { getUser } from "@/lib/api/session";
 import { Spinner } from "@heroui/react";
@@ -10,7 +11,6 @@ import {
   FiCheck,
   FiCheckCircle,
   FiDroplet,
-  FiHeart,
   FiHome,
   FiInfo,
   FiMail,
@@ -39,6 +39,7 @@ const PropertyDetailsContent = async ({ params }) => {
   }
 
   const {
+    _id,
     title,
     location,
     propertyType,
@@ -106,13 +107,11 @@ const PropertyDetailsContent = async ({ params }) => {
               Share
             </button>
 
-            <button
-              type="button"
-              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:border-[#1B9BFB] hover:text-[#1B9BFB]"
-            >
-              <FiHeart size={16} />
-              Save
-            </button>
+            {/* favorite button */}
+            <AddFavoriteButton
+              propertyId={_id}
+              tenantId={user?.id}
+            ></AddFavoriteButton>
           </div>
         </div>
 

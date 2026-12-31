@@ -243,15 +243,6 @@ const AddPropertyPage = () => {
                   />
                 </TextField>
 
-                {/* Image */}
-                {/* <TextField name="image" className="w-full">
-                  <Label>Image</Label>
-                  <Input
-                    type="url"
-                    placeholder="Paste image URL"
-                    className="h-11"
-                  />
-                </TextField> */}
                 <div className="flex flex-col gap-1">
                   <Label>Image</Label>
                   <div className="relative">

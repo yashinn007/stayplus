@@ -64,6 +64,7 @@ const MyBookingsContent = async () => {
               <tr>
                 <th className="px-5 py-4 font-medium">Property</th>
                 <th className="px-5 py-4 font-medium">Location</th>
+                <th className="px-5 py-4 font-medium">Rent Type</th>
                 <th className="px-5 py-4 font-medium">Rent</th>
                 <th className="px-5 py-4 font-medium">Payment</th>
                 <th className="px-5 py-4 font-medium">Booking Status</th>
@@ -87,6 +88,11 @@ const MyBookingsContent = async () => {
                     {/* Location */}
                     <td className="px-5 py-5 text-sm text-gray-600">
                       {booking.propertyLocation}
+                    </td>
+
+                    {/* Rent type */}
+                    <td className="px-5 py-5 text-sm text-gray-600">
+                      {booking.rentType}
                     </td>
 
                     {/* Price */}
