@@ -1,5 +1,11 @@
+import UserProfile from "@/components/dashboard/profile/UserProfile";
+
 const ProfilePage = () => {
-  return <div>Owner Profile Page</div>;
+  return (
+    <>
+      <UserProfile></UserProfile>
+    </>
+  );
 };
 
 export default ProfilePage;
