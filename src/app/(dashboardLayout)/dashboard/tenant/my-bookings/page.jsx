@@ -116,7 +116,7 @@ const MyBookingsContent = async () => {
                     {/* Booking Status */}
                     <td className="px-5 py-5">
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-semibold ${getBookingStatusStyle(
+                        className={`rounded-full px-3 py-1 capitalize text-xs font-semibold ${getBookingStatusStyle(
                           booking.bookingStatus,
                         )}`}
                       >
